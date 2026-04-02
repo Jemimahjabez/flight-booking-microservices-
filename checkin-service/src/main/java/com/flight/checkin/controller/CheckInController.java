@@ -13,9 +13,8 @@ public class CheckInController {
 
     @PutMapping("/{bookingId}")
     public Object checkIn(@PathVariable Long bookingId) {
-        String url = "http://localhost:8083/booking/checkin/" + bookingId;
-
-        restTemplate.put(url, null);
+    	String url = "http://localhost:8083/booking/checkin/" + bookingId + "?role=ROLE_USER";
+    	restTemplate.put(url, null);
 
         return restTemplate.getForObject(
                 "http://localhost:8083/booking/" + bookingId,

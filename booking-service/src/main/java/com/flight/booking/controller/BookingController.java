@@ -15,16 +15,30 @@ public class BookingController {
 
     @PostMapping
     public Booking create(@Valid @RequestBody Booking booking) {
+    	if (!booking.getRole().equals("ROLE_USER")) {
+            throw new RuntimeException("Only USER can create booking");
+        }
+
         return service.createBooking(booking);
     }
 
-    @GetMapping("/{id}")
-    public Booking get(@PathVariable Long id) {
+    @GetMapping("/admin/{id}")
+    public Booking getAdmin(@PathVariable Long id, @RequestParam String role) {
+
+        if (!role.equals("ROLE_ADMIN")) {
+            throw new RuntimeException("Access denied");
+        }
+
         return service.getBooking(id);
     }
 
     @PutMapping("/checkin/{id}")
-    public Booking checkIn(@PathVariable Long id) {
+    public Booking checkIn(@PathVariable Long id, @RequestParam String role) {
+
+        if (!role.equals("ROLE_USER")) {
+            throw new RuntimeException("Only USER can check-in");
+        }
+
         return service.updateCheckIn(id);
     }
 }

@@ -11,7 +11,7 @@ public class Booking {
     private Long bookingId;
     @NotNull
     private Long flightId;
-
+    private String role;
     @NotBlank
     private String passengerName;
 
@@ -47,6 +47,12 @@ public class Booking {
 	}
 	public void setStatus(String status) {
 		this.status = status;
+	}
+	public String getRole() {
+		return role;
+	}
+	public void setRole(String role) {
+		this.role = role;
 	}
 
     
